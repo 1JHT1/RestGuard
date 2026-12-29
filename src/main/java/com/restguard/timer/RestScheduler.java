@@ -4,6 +4,8 @@ import com.restguard.config.AppConfig;
 import com.restguard.ui.ReminderWindow;
 import com.restguard.util.Log;
 
+import java.time.LocalDateTime;
+import java.time.format.DateTimeFormatter;
 import java.util.concurrent.Executors;
 import java.util.concurrent.ScheduledExecutorService;
 import java.util.concurrent.ScheduledFuture;
@@ -43,7 +45,9 @@ public final class RestScheduler {
                 cfg.intervalSeconds,
                 cfg.intervalSeconds,
                 TimeUnit.SECONDS);
-        Log.info("调度已启动，间隔 " + cfg.intervalSeconds + " 秒");
+        Log.info("调度已启动，间隔 " + cfg.intervalSeconds + " 秒，下次提醒约在 "
+                + LocalDateTime.now().plusSeconds(cfg.intervalSeconds)
+                        .format(DateTimeFormatter.ofPattern("HH:mm:ss")));
     }
 
     private void scheduledTick() {

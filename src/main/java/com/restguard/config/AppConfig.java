@@ -197,7 +197,7 @@ public final class AppConfig {
             return null;
         }
         try {
-            return Long.parseLong(raw.trim());
+            return Long.parseLong(cleanValue(raw));
         } catch (NumberFormatException e) {
             return null;
         }
@@ -207,7 +207,7 @@ public final class AppConfig {
         if (raw == null) {
             return null;
         }
-        String s = raw.trim();
+        String s = cleanValue(raw);
         if ("true".equalsIgnoreCase(s)) {
             return Boolean.TRUE;
         }
@@ -215,5 +215,17 @@ public final class AppConfig {
             return Boolean.FALSE;
         }
         return null;
+    }
+
+    /**
+     * 去掉首尾空白及命令行/配置文件末尾误带的分号（{@code ;} / {@code ；}），
+     * 例如 {@code --reminder=15;} 仍按 {@code 15} 处理。
+     */
+    private static String cleanValue(String raw) {
+        String s = raw.trim();
+        while (s.endsWith(";") || s.endsWith("；")) {
+            s = s.substring(0, s.length() - 1).trim();
+        }
+        return s;
     }
 }

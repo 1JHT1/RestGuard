@@ -25,6 +25,7 @@ public final class SingleInstance {
             channel = FileChannel.open(p, StandardOpenOption.CREATE, StandardOpenOption.WRITE);
             lock = channel.tryLock();
             if (lock == null) {
+                Log.info("检测到 RestGuard 已在运行，本次启动退出（新参数不会生效；如需调整请先从托盘退出后重新启动）");
                 System.err.println("RestGuard 已在运行，本次启动退出。");
                 System.exit(0);
             }

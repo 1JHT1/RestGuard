@@ -286,7 +286,12 @@ TimeTask/
 <details>
 <summary>弹窗没有出现？</summary>
 
-确认托盘菜单中的「暂停提醒」未被勾选，并查看 `~/.restguard/restguard.log` 中的调度与提醒记录。
+确认托盘菜单中的「暂停提醒」未被勾选，并查看 `~/.restguard/restguard.log` 中的调度与提醒记录（每次启动都会记录「下次提醒约在 <时间>」）。
+
+注意两点：
+
+- 修改配置文件后需要**重启** RestGuard，正在运行的实例不会自动读取新配置。
+- 单实例保护生效时，再次执行 `npm run dev` / `run.bat` / `java -jar` 不会替换已运行的实例，新参数也不会生效；请先右键托盘图标 →「退出」，再重新启动。
 
 </details>
 
